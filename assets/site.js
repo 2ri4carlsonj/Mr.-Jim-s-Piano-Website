@@ -9,7 +9,7 @@ const SITE = {
   // an email app, create a free form at formspree.io or web3forms.com
   // and paste its endpoint URL here.
   bookingEmail: "",            // e.g. "booking@jimcarlsonpiano.com"
-  formEndpoint: "",            // e.g. "https://formspree.io/f/xxxxxxx"
+  formEndpoint: "https://formspree.io/f/xnpngylq", // shared with jimandrobacoustic.com
 };
 
 // Public shows. Past dates hide themselves automatically.
@@ -112,7 +112,7 @@ const VIDEOS = [
       const fallback = `Call or text <a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a> with your date and I'll get right back to you.`;
       if (SITE.formEndpoint) {
         try {
-          const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...data, _subject: `Booking inquiry: ${data.type} on ${data.date}` }) });
+          const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...data, _subject: `jimcarlsonpiano.com inquiry: ${data.type} on ${data.date}`, source: "jimcarlsonpiano.com" }) });
           if (!r.ok) throw new Error(r.status);
           form.reset();
           show(`<b>Got it.</b> I'll reply about ${esc(data.date)} within a day. For anything urgent, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}`);
