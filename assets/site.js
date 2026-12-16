@@ -1,0 +1,130 @@
+/* ------------------------------------------------------------------
+   EDIT THIS PART. Everything the site shows that changes over time
+   lives here: contact info, public dates, reviews, videos.
+------------------------------------------------------------------- */
+const SITE = {
+  phone: "309-922-8098",
+  // Where inquiries go. Leave formEndpoint empty to have the form open
+  // an email to bookingEmail instead. To get form submissions without
+  // an email app, create a free form at formspree.io or web3forms.com
+  // and paste its endpoint URL here.
+  bookingEmail: "",            // e.g. "booking@jimcarlsonpiano.com"
+  formEndpoint: "",            // e.g. "https://formspree.io/f/xxxxxxx"
+};
+
+// Public shows. Past dates hide themselves automatically.
+const SHOWS = [
+  { date: "2026-12-18", place: "Cousins Bar and Grill", town: "Plain, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-02-12", place: "Salute To Everyone", town: "Manitowoc, WI", act: "Jim & Rob Acoustic Duo" },
+];
+
+// Reviews: paste real ones only, with the person's name and the event.
+// The reviews section stays hidden until this list has at least one entry.
+// { text: "…", name: "Sue K.", event: "60th birthday, Brookfield" }
+const REVIEWS = [];
+
+// Videos (YouTube ids). "use" tells a buyer which clip to watch.
+// "home: true" puts a clip on the home page.
+const VIDEOS = [
+  { id: "vCu7vGsg9vY", title: "Live clip", use: "", home: true },
+  { id: "S00ulzAmp1c", start: 14, title: "Live clip", use: "", home: true },
+  { id: "yQImtoVXRzk", title: "Live clip", use: "" },
+  { id: "B9FJTugVp68", title: "Live clip", use: "" },
+  { id: "8m-bhOb8AnI", title: "Live clip", use: "" },
+  { id: "idXL6-Ua1VU", title: "Live clip", use: "" },
+];
+
+/* ------------------------------------------------------------------
+   Site code below. No need to edit.
+------------------------------------------------------------------- */
+{
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $$ = s => document.querySelectorAll(s);
+  const today = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+  const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+
+  // phone numbers anywhere on the page
+  for (const el of $$("[data-phone]")) {
+    el.textContent = SITE.phone;
+    if (el.tagName === "A") el.href = "tel:+1" + SITE.phone.replace(/\D/g, "");
+  }
+
+  // upcoming shows
+  for (const el of $$("[data-shows]")) {
+    const max = Number(el.dataset.shows) || 99;
+    const up = SHOWS.filter(s => parse(s.date) >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, max);
+    if (!up.length) {
+      el.outerHTML = '<p class="muted">No public dates on the calendar right now. Private bookings are open, so check your date below.</p>';
+      continue;
+    }
+    el.innerHTML = up.map(s => {
+      const d = parse(s.date);
+      const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || "Jim Carlson, solo piano")}</div></div></li>`;
+    }).join("");
+  }
+
+  // reviews (hidden until there are real ones)
+  for (const el of $$("[data-reviews]")) {
+    const box = el.closest("[data-reviews-band]") || el;
+    if (!REVIEWS.length) { box.hidden = true; continue; }
+    el.innerHTML = REVIEWS.map(r => `<blockquote>${esc(r.text)}<cite>${esc(r.name)}${r.event ? ", " + esc(r.event) : ""}</cite></blockquote>`).join("");
+  }
+
+  // videos as click-to-play thumbnails (loads YouTube only when played)
+  for (const el of $$("[data-videos]")) {
+    const list = el.dataset.videos === "home" ? VIDEOS.filter(v => v.home) : VIDEOS;
+    el.innerHTML = list.map((v, i) => `<div>
+      <button class="vid" type="button" data-id="${esc(v.id)}" data-start="${esc(v.start || 0)}"
+        style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg')"
+        aria-label="Play video: ${esc(v.title)} ${i + 1}"></button>
+      <div class="vcap"><b>${esc(v.title)}</b>${v.use ? `<span class="muted">${esc(v.use)}</span>` : ""}</div></div>`).join("");
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".vid");
+    if (!b || b.classList.contains("on")) return;
+    b.classList.add("on");
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0&start=${b.dataset.start}`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.title = b.getAttribute("aria-label");
+    b.append(f);
+  });
+
+  // booking form
+  const form = document.querySelector("form.book");
+  if (form) {
+    const out = document.getElementById("form-result");
+    const qs = new URLSearchParams(location.search);
+    if (qs.get("type")) form.elements.type.value = qs.get("type");
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form));
+      const lines = [
+        `Event date: ${data.date}`, `Event type: ${data.type}`, `Venue / city: ${data.venue}`,
+        `Time: ${data.start || "?"} to ${data.end || "?"}`, `Guests: ${data.guests || "?"}`,
+        `Budget: ${data.budget || "not given"}`, "", data.notes || "", "",
+        `${data.name}  |  ${data.email}  |  ${data.phone || ""}`,
+      ];
+      const show = (html, err) => { out.hidden = false; out.className = "note full" + (err ? " err" : ""); out.innerHTML = html; out.scrollIntoView({ block: "nearest" }); };
+      const fallback = `Call or text <a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a> with your date and I'll get right back to you.`;
+      if (SITE.formEndpoint) {
+        try {
+          const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...data, _subject: `Booking inquiry: ${data.type} on ${data.date}` }) });
+          if (!r.ok) throw new Error(r.status);
+          form.reset();
+          show(`<b>Got it.</b> I'll reply about ${esc(data.date)} within a day. For anything urgent, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}`);
+        } catch {
+          show(`<b>The form didn't go through.</b> ${fallback}`, true);
+        }
+      } else if (SITE.bookingEmail) {
+        location.href = `mailto:${SITE.bookingEmail}?subject=${encodeURIComponent(`Booking inquiry: ${data.type} on ${data.date}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+        show(`Your email app should open with the details filled in. Press send there. If nothing opened, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}`);
+      } else {
+        show(`<b>Online booking isn't switched on yet.</b> ${fallback}`, true);
+      }
+    });
+  }
+}

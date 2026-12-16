@@ -2,114 +2,117 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jim Carlson - Piano Man | Elvis Tribute • Weddings • Milwaukee</title>
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jim Carlson, rock 'n' roll piano man | Milwaukee, Wisconsin</title>
+<meta name="claude:search" content="A one-page musician website for a Wisconsin piano entertainer who books parties, venues and tribute shows. Visitors pick their kind of event, watch videos, see public dates and check availability. Dark oxblood supper-club look with a marquee sign and brass accents.">
+<meta name="description" content="Live piano and vocals for parties, weddings, supper clubs, taverns and Elvis tribute shows across Wisconsin. Sound included. Check your date online.">
+<link rel="canonical" href="https://jimcarlsonpiano.com/">
+<meta property="og:title" content="Jim Carlson, rock 'n' roll piano man | Milwaukee, Wisconsin">
+<meta property="og:description" content="Live piano and vocals for parties, weddings, supper clubs, taverns and Elvis tribute shows across Wisconsin. Sound included. Check your date online.">
+<meta property="og:image" content="https://jimcarlsonpiano.com/img/stage-grand.jpg">
+<meta name="theme-color" content="#2c0911">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180x180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Limelight&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Jim Carlson Piano", "url": "https://jimcarlsonpiano.com/", "image": "https://jimcarlsonpiano.com/img/stage-grand.jpg", "telephone": "+1-309-922-8098", "genre": ["Rock and roll", "Classic rock", "Piano bar", "Standards"], "areaServed": "Wisconsin", "address": {"@type": "PostalAddress", "addressLocality": "Milwaukee", "addressRegion": "WI", "addressCountry": "US"}}</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:#0f0f12;color:#fff;line-height:1.6}
-h1,h2,h3{font-family:Playfair Display,serif}
-header{padding:80px 20px 40px;text-align:center;background:linear-gradient(135deg,#0f0f12 0%,#1f1d2b 100%)}
-h1{font-size:3.4rem;line-height:1.05;margin-bottom:12px}
-.tag{color:#f5d77a;letter-spacing:2.5px;text-transform:uppercase;font-size:0.85rem;margin-bottom:20px;font-weight:600}
-.hero-p{max-width:680px;margin:0 auto 28px;color:#c9c5d6;font-size:1.1rem}
-.btn{display:inline-block;background:#f5d77a;color:#0f0f12;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:800;margin:6px;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-outline{background:transparent;border:1.5px solid #f5d77a;color:#f5d77a}
-.hero-img{max-width:1100px;margin:32px auto 0;border-radius:20px;overflow:hidden;border:1px solid #2a2740}
-.hero-img img{width:100%;height:560px;object-fit:cover;display:block}
-.section{max-width:1100px;margin:0 auto;padding:56px 20px}
-.card{background:#1b1926;border:1px solid #2a2740;border-radius:18px;padding:32px}
-.card h2{font-size:2rem;margin-bottom:14px}
-.card p{color:#b8b3c8;margin-bottom:12px;line-height:1.7}
-.meta{color:#f5d77a;font-weight:700;font-size:0.92rem;margin-top:12px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.photo{border-radius:14px;overflow:hidden;border:1px solid #2a2740;height:280px;background:#1b1926}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000;border:1px solid #2a2740}
-.video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-footer{text-align:center;padding:48px 20px;color:#7a778a;border-top:1px solid #1f1d2b}
-footer a{color:#f5d77a;text-decoration:none}
-@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr} h1{font-size:2.4rem} .hero-img img{height:360px}}
+.hero{background:var(--booth-deep);padding:clamp(36px,6vw,72px) 0 clamp(48px,7vw,88px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:90%;background:radial-gradient(closest-side,rgba(58,85,214,.38),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.arch{aspect-ratio:4/5;max-width:360px;width:100%;margin:8px auto 0}}
+.sign{position:relative;padding:clamp(22px,3.5vw,40px) clamp(22px,3.5vw,44px);border-radius:22px;background:var(--booth);
+  box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 10px var(--booth),inset 0 0 0 12px rgba(220,174,76,.45);margin-bottom:28px}
+.sign::before{content:"";position:absolute;inset:-9px;border-radius:30px;pointer-events:none;
+  background:radial-gradient(circle,#fff6d8 0 3px,rgba(255,214,120,.55) 4px,transparent 7px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:9px;
+  animation:bulbs 1.6s steps(2) infinite}
+@keyframes bulbs{50%{background-position:11px 11px}}
+.sign h1{font-size:clamp(3.2rem,9vw,6.6rem);margin:0;color:var(--cream);text-shadow:0 0 18px rgba(238,75,99,.55),0 0 2px #fff}
+.sign p{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--brass);margin:.25em 0 0;max-width:none}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:4px solid var(--brass);box-shadow:0 0 0 10px var(--booth),0 0 0 12px rgba(220,174,76,.4)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.paths{list-style:none;margin:0;padding:0;border-top:2px solid var(--brass)}
+.paths li a{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(220,174,76,.25);text-decoration:none;color:var(--cream)}
+.paths img{width:120px;height:90px;object-fit:cover;border-radius:10px}
+.paths h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--cream);margin:0 0 4px}
+.paths p{margin:0;color:var(--cream-dim)}
+.paths .go{color:var(--brass);font-weight:700;white-space:nowrap}
+.paths a:hover h3{color:var(--brass)}
+@media(max-width:640px){.paths li a{grid-template-columns:84px minmax(0,1fr)}.paths img{width:84px;height:84px}.paths .go{display:none}}
+.credits{font-family:var(--display);font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.25;color:var(--booth-deep);margin:0 0 .6em}
+.credits span{color:var(--cherry)}
 </style>
 </head>
 <body>
-<header>
-<div class="tag">Milwaukee • Waukesha • Wisconsin</div>
-<h1>Jim Carlson<br>Piano Man</h1>
-<p class="hero-p">Elvis Tribute • Supper Club • Weddings • Piano Bar • Corporate Events — Professional, on-time, crowd-tested.</p>
-<div style="margin-top:10px">
-<a class="btn" href="tel:+13099228098">Call/Text 309-922-8098</a>
-<a class="btn btn-outline" href="/videos.html">Videos</a>
-<a class="btn btn-outline" href="/piano-studio.html">Piano Lessons</a>
-<a class="btn btn-outline" href="https://www.jimandrobacoustic.com" target="_blank">Jim & Rob Duo</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./">Jim Carlson</a>
+<nav aria-label="Main"><a href="parties.html">Parties & weddings</a><a href="venues.html">Venues</a><a href="tribute.html">Tribute shows</a><a href="songs.html">Songs</a><a href="videos.html">Videos</a></nav>
+<a class="btn" href="book.html">Check my date</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<div class="sign"><h1>Jim Carlson</h1><p>Rock 'n' roll piano man</p></div>
+<p class="lead">Live piano and vocals for parties, supper clubs, taverns and Elvis tribute shows across Wisconsin. I bring the keyboard, the sound and the songs your crowd already knows.</p>
+<div class="btns"><a class="btn" href="book.html">Check my date</a><a class="btn ghost" data-phone href="tel:+13099228098">Call or text 309-922-8098</a></div>
 </div>
-<div class="hero-img"><img src="Jim_Carlson_Piano.jpeg" alt="Jim Carlson Piano - blue stage piano"></div>
-</header>
+<div class="arch"><img src="img/stage-grand.jpg" alt="Jim Carlson at a grand piano under blue stage light" fetchpriority="high"></div>
+</div></section>
 
-<div class="section">
-<div class="card">
-<h2>Elvis • Supper Club • Weddings</h2>
-<p>One piano man, three rooms covered. For <strong>Elvis tribute</strong> — I provide piano for top Elvis tribute artists — including <strong>Jesse Aron, Doug Church, and Jimmy Holmes</strong> — theater, festival, and private events. No backing tracks, real piano driving the show.</p>
-<p>For <strong>Supper Club & Piano Bar</strong> — standards, classics, sing-along, and requests. From Billy Joel and Elton John to Sinatra and classic country. Interactive, crowd-reading, and fun.</p>
-<p>For <strong>Weddings</strong> — ceremony piano, cocktail hour, and reception sing-along. From classical to your first dance song, professional and on-time.</p>
-<div class="meta">→ PA included for my own shows (Piano Man / Supper Club). Venue provides PA for Elvis tribute shows.</div>
-</div>
-</div>
+<section class="band"><div class="wrap">
+<h2>What are you planning?</h2>
+<ul class="paths">
+<li><a href="parties.html"><img src="img/festival-mic.jpg" alt="" loading="lazy" style="object-position:50% 20%"><div><h3>A party or a wedding</h3><p>Birthdays, anniversaries, receptions, company and holiday parties.</p></div><span class="go">See options</span></a></li>
+<li><a href="venues.html"><img src="img/duo-tavern.jpg" alt="" loading="lazy"><div><h3>Live music for my venue</h3><p>Supper clubs, taverns, breweries and restaurants. Solo or duo.</p></div><span class="go">Booker info</span></a></li>
+<li><a href="tribute.html"><img src="img/rock-band.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div><h3>A pianist for my tribute show</h3><p>Real piano behind Elvis tribute artists, on stage and on time.</p></div><span class="go">Tribute work</span></a></li>
+</ul>
+</div></section>
 
-<div class="section" style="padding-top:0">
-<div class="grid-2">
-<div class="card">
-<h2>Stage Credits</h2>
-<p>Played in bands that have opened for <strong>The Eagles and Pentatonix</strong>. Also played with <strong>Trixie Mattel</strong>.</p>
-<p>Decades of stage time, packed bars, senior communities, festivals, and private events — same duo, different volume knob.</p>
+<section class="band cream"><div class="wrap">
+<div class="split" style="margin-bottom:40px"><p class="credits">Played in bands that opened for <span>The Eagles</span> and <span>Pentatonix</span>. Played with <span>Trixie Mattel</span>. Pianist for Elvis tribute artists Jesse Aron, Doug Church and Jimmy Holmes. 2026 WAMI Award nominee with the Jim &amp; Rob Acoustic Duo.</p>
+<figure style="margin:0"><div class="photo" style="aspect-ratio:5/4"><img src="img/young-jim.jpg" alt="Young Jim Carlson at the family upright piano" loading="lazy"></div><figcaption class="muted" style="color:#5b3a2e;margin-top:8px">Where it started: the family upright.</figcaption></figure></div>
+<div class="facts">
+<div><b>Sound included</b>Keyboard, PA and mic come with every solo and duo show.</div>
+<div><b>No backing tracks</b>Every note is played live, in the room.</div>
+<div><b>Requests welcome</b>Sinatra to Billy Joel to Johnny Cash and classic country.</div>
+<div><b>Solo or duo</b>Add upright bass with the Jim &amp; Rob Acoustic Duo.</div>
 </div>
-<div class="card">
-<h2>Jim & Rob Acoustic Duo</h2>
-<p>Piano & Upright Bass. Zero backing tracks. LIVE & RAW — <strong>2026 WAMI Award Nominees</strong>. Beatles to Johnny Cash to Neil Diamond.</p>
-<div class="grid-2" style="margin:16px 0 0">
-<div class="photo" style="height:180px"><img src="Live_Music_Duo" alt="Jim & Rob live"></div>
-<div class="photo" style="height:180px"><img src="Musicians_With_Upright_Bass" alt="Duo with upright bass"></div>
-</div>
-<div style="margin-top:16px"><a class="btn" href="https://www.jimandrobacoustic.com" target="_blank">Visit JimAndRobAcoustic.com</a></div>
-</div>
-</div>
-</div>
+</div></section>
 
-<div class="section" style="padding-top:0">
-<h2 style="margin-bottom:18px">Photos & Live Shows</h2>
-<div class="grid-photos">
-<div class="photo"><img src="Person_Playing_Upright_Piano" alt="Where it started - childhood upright"></div>
-<div class="photo"><img src="Outdoor_Keyboard_Performance" alt="Outdoor festival keyboard"></div>
-<div class="photo"><img src="Outdoor_Singer_Performing" alt="Outdoor singer performing"></div>
-<div class="photo"><img src="Live_Keyboard_Performance" alt="Live keyboard performance"></div>
-<div class="photo"><img src="Live_Music_Duo" alt="Live music duo"></div>
-<div class="photo"><img src="Musicians_With_Upright_Bass" alt="Musicians with upright bass"></div>
-</div>
-</div>
+<section class="band"><div class="wrap">
+<h2>See the show</h2>
+<div class="grid" data-videos="home"></div>
+<p style="margin-top:24px"><a href="videos.html">All videos</a></p>
+</div></section>
 
-<div class="section" style="padding-top:0">
-<div class="card">
-<h2>Live Videos</h2>
-<p style="margin-bottom:18px">A taste of the live show — then check the full video page for all 6 clips.</p>
-<div class="grid-2">
-<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/vCu7vGsg9vY" allowfullscreen loading="lazy"></iframe></div>
-<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/S00ulzAmp1c?start=14" allowfullscreen loading="lazy"></iframe></div>
-</div>
-<div style="margin-top:20px"><a class="btn" href="/videos.html">View All Videos →</a></div>
-</div>
-</div>
+<section class="band deep" data-reviews-band><div class="wrap">
+<h2>What hosts say</h2>
+<div class="quotes" data-reviews></div>
+</div></section>
 
-<footer>
-<p><strong>Jim Carlson - Piano Man</strong> | Milwaukee, WI | <a href="tel:+13099228098">309-922-8098</a></p>
-<p style="margin-top:8px"><a href="/videos.html">Videos</a> • <a href="/piano-studio.html">Piano Studio</a> • <a href="https://www.jimandrobacoustic.com">Jim & Rob Acoustic</a></p>
-<p style="margin-top:12px">© 2026 Jim Carlson Piano • PA included for own shows • Venue provides PA for Elvis tribute</p>
+<section class="band"><div class="wrap split" style="align-items:start">
+<div><h2>Hear Jim live</h2><p class="lead">Public dates, solo and with the duo. Come hear the show before you book it.</p></div>
+<ul class="shows" data-shows="5"></ul>
+</div></section>
+
+<section class="band deep"><div class="wrap split">
+<div><h2>Got a date in mind?</h2><p class="lead">Tell me the date, the room and the crowd. I'll reply within a day with availability and a quote.</p>
+<div class="btns"><a class="btn" href="book.html">Check my date</a><a class="btn ghost" data-phone href="tel:+13099228098">309-922-8098</a></div></div>
+<div class="photo" style="aspect-ratio:4/3"><img src="img/festival-mic.jpg" alt="Jim Carlson on an outdoor festival stage, pointing to the crowd" loading="lazy" style="object-position:50% 25%"></div>
+</div></section>
+</main>
+<div class="keys" aria-hidden="true"></div>
+<footer><div class="wrap">
+<div><h3>Jim Carlson, piano man</h3><p>Live piano for parties, supper clubs, taverns and Elvis tribute shows across Wisconsin. Based in Milwaukee.</p></div>
+<div><h3>Book</h3><ul><li><a href="book.html">Check my date</a></li><li>Call or text <a data-phone href="tel:+13099228098">309-922-8098</a></li><li><a href="venues.html">Booker info for venues</a></li></ul></div>
+<div><h3>Elsewhere</h3><ul><li><a href="https://www.jimandrobacoustic.com">Jim &amp; Rob Acoustic Duo</a></li><li><a href="piano-studio.html">Piano studio for current students</a></li></ul></div>
+</div>
+<div class="wrap"><p class="small" style="margin-top:28px">&copy; 2026 Jim Carlson Piano</p></div>
 </footer>
+<script src="assets/site.js"></script>
 </body>
 </html>
