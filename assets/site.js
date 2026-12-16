@@ -26,12 +26,12 @@ const REVIEWS = [];
 // Videos (YouTube ids). "use" tells a buyer which clip to watch.
 // "home: true" puts a clip on the home page.
 const VIDEOS = [
-  { id: "vCu7vGsg9vY", title: "Live clip", use: "", home: true },
-  { id: "S00ulzAmp1c", start: 14, title: "Live clip", use: "", home: true },
-  { id: "yQImtoVXRzk", title: "Live clip", use: "" },
-  { id: "B9FJTugVp68", title: "Live clip", use: "" },
-  { id: "8m-bhOb8AnI", title: "Live clip", use: "" },
-  { id: "idXL6-Ua1VU", title: "Live clip", use: "" },
+  { id: "UvkIaGHLtG4", title: "Defying Gravity", use: "Broadway: Milwaukee talent show" },
+  { id: "S00ulzAmp1c", start: 14, title: "Fiddler on the Roof", use: "Broadway: Milwaukee talent show" },
+  { id: "yQImtoVXRzk", title: "La Bamba, with Rob", use: "Sing-along with the Jim & Rob Acoustic Duo", home: true },
+  { id: "B9FJTugVp68", title: "Rondo Capriccioso (Mendelssohn)", use: "Classical: Judson University" },
+  { id: "8m-bhOb8AnI", title: "Poor Unfortunate Souls", use: "Disney: Summerfest grounds, Milwaukee, 2019" },
+  { id: "-HUoTdRpKjA", start: 74, title: "Saturday Night's Alright", use: "Rock 'n' roll piano", home: true },
 ];
 
 /* ------------------------------------------------------------------
@@ -73,7 +73,7 @@ const VIDEOS = [
 
   // videos as click-to-play thumbnails (loads YouTube only when played)
   for (const el of $$("[data-videos]")) {
-    const list = el.dataset.videos === "home" ? VIDEOS.filter(v => v.home) : VIDEOS;
+    const list = el.dataset.videos === "home" ? VIDEOS.filter(v => v.home).reverse() : VIDEOS;
     el.innerHTML = list.map((v, i) => `<div>
       <button class="vid" type="button" data-id="${esc(v.id)}" data-start="${esc(v.start || 0)}"
         style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg')"
