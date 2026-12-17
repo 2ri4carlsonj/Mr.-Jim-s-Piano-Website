@@ -8,7 +8,7 @@ const SITE = {
   // an email to bookingEmail instead. To get form submissions without
   // an email app, create a free form at formspree.io or web3forms.com
   // and paste its endpoint URL here.
-  bookingEmail: "",            // e.g. "booking@jimcarlsonpiano.com"
+  bookingEmail: "jim@jimcarlsonpiano.com",
   formEndpoint: "https://formspree.io/f/xnpngylq", // shared with jimandrobacoustic.com
 };
 
@@ -49,6 +49,10 @@ const VIDEOS = [
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 
   // phone numbers anywhere on the page
+  for (const el of $$("[data-email]")) {
+    el.textContent = SITE.bookingEmail;
+    if (el.tagName === "A") el.href = "mailto:" + SITE.bookingEmail;
+  }
   for (const el of $$("[data-phone]")) {
     el.textContent = SITE.phone;
     if (el.tagName === "A") el.href = "tel:+1" + SITE.phone.replace(/\D/g, "");
