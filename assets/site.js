@@ -18,6 +18,7 @@ const SHOWS = [
   // start/end are 24-hour local times; address shows in the calendar event
   { date: "2026-12-19", start: "19:00", end: "22:00", place: "Cousins Bar and Grill", town: "Plain, WI", address: "1090 Main St, Plain, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2026-12-27", start: "14:00", end: "17:00", place: "Ooga Brewing", town: "Beaver Dam, WI", address: "301 S Spring St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-02-06", start: "15:00", end: "18:00", place: "The Dam Tavern", town: "Beaver Dam, WI", address: "436 Madison St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2027-02-12", start: "20:00", end: "23:00", place: "Salute To Everyone", town: "Manitowoc, WI", address: "1107 S 10th St, Manitowoc, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2027-02-13", start: "20:00", end: "23:00", place: "Spirits on State St", town: "Fox Lake, WI", address: "302 W State St, Fox Lake, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2027-04-16", start: "19:00", end: "20:00", place: "Riley Tavern", town: "Verona, WI", address: "8205 Klevenville-Riley Rd, Verona, WI", act: "Jim & Rob Acoustic Duo" },
