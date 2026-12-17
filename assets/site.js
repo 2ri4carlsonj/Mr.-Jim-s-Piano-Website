@@ -14,14 +14,19 @@ const SITE = {
 
 // Public shows. Past dates hide themselves automatically.
 const SHOWS = [
-  { date: "2026-12-18", place: "Cousins Bar and Grill", town: "Plain, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2026-12-19", place: "Cousins Bar and Grill", town: "Plain, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2026-12-27", place: "Ooga Brewing", town: "Beaver Dam, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2027-02-12", place: "Salute To Everyone", town: "Manitowoc, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-02-13", place: "Spirits on State St", town: "Fox Lake, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-04-16", place: "Riley Tavern", town: "Verona, WI", act: "Jim & Rob Acoustic Duo" },
 ];
 
 // Reviews: paste real ones only, with the person's name and the event.
 // The reviews section stays hidden until this list has at least one entry.
 // { text: "…", name: "Sue K.", event: "60th birthday, Brookfield" }
-const REVIEWS = [];
+const REVIEWS = [
+  { text: "Hey Jim, I just wanted to let you know that I received so many comments and compliments about the piano player! Thank you so much for helping to make the party special. I appreciate you.", name: "K.A.", event: "party host" },
+];
 
 // Videos (YouTube ids). "use" tells a buyer which clip to watch.
 // "home: true" puts a clip on the home page.
