@@ -10,7 +10,7 @@ const SITE = {
   // and paste its endpoint URL here.
   bookingEmail: "jim@jimcarlsonpiano.com",
   formEndpoint: "https://formspree.io/f/xnpngylq", // shared with jimandrobacoustic.com
-  googleProfile: "https://share.google/JGWwrnIUwVi0XO6yC", // Google Business Profile (reviews)
+  googleProfile: "https://share.google/kUyvJl4ItI7OSsEgC", // Google Business Profile (reviews)
 };
 
 // Public shows. Past dates hide themselves automatically.
