@@ -15,11 +15,12 @@ const SITE = {
 
 // Public shows. Past dates hide themselves automatically.
 const SHOWS = [
-  { date: "2026-12-19", place: "Cousins Bar and Grill", town: "Plain, WI", act: "Jim & Rob Acoustic Duo" },
-  { date: "2026-12-27", place: "Ooga Brewing", town: "Beaver Dam, WI", act: "Jim & Rob Acoustic Duo" },
-  { date: "2027-02-12", place: "Salute To Everyone", town: "Manitowoc, WI", act: "Jim & Rob Acoustic Duo" },
-  { date: "2027-02-13", place: "Spirits on State St", town: "Fox Lake, WI", act: "Jim & Rob Acoustic Duo" },
-  { date: "2027-04-16", place: "Riley Tavern", town: "Verona, WI", act: "Jim & Rob Acoustic Duo" },
+  // start/end are 24-hour local times; address shows in the calendar event
+  { date: "2026-12-19", start: "19:00", end: "22:00", place: "Cousins Bar and Grill", town: "Plain, WI", address: "1090 Main St, Plain, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2026-12-27", start: "14:00", end: "17:00", place: "Ooga Brewing", town: "Beaver Dam, WI", address: "301 S Spring St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-02-12", start: "20:00", end: "23:00", place: "Salute To Everyone", town: "Manitowoc, WI", address: "1107 S 10th St, Manitowoc, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-02-13", start: "20:00", end: "23:00", place: "Spirits on State St", town: "Fox Lake, WI", address: "302 W State St, Fox Lake, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-04-16", start: "19:00", end: "20:00", place: "Riley Tavern", town: "Verona, WI", address: "8205 Klevenville-Riley Rd, Verona, WI", act: "Jim & Rob Acoustic Duo" },
 ];
 
 // Reviews: paste real ones only, with the person's name and the event.
@@ -70,9 +71,31 @@ const VIDEOS = [
     el.innerHTML = up.map(s => {
       const d = parse(s.date);
       const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || "Jim Carlson, solo piano")}</div></div></li>`;
+      const t = s.start ? new Date(`2000-01-01T${s.start}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
+      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || "Jim Carlson, solo piano")}${t ? ", " + esc(t) : ""}</div>${s.start ? `<a href="#" class="addcal" data-i="${SHOWS.indexOf(s)}">Add to my calendar</a>` : ""}</div></li>`;
     }).join("");
   }
+
+  // "Add to my calendar": builds a .ics file for the show
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".addcal");
+    if (!a) return;
+    e.preventDefault();
+    const s = SHOWS[a.dataset.i];
+    const dt = (d, t) => d.replace(/-/g, "") + "T" + t.replace(":", "") + "00";
+    const tx = v => String(v).replace(/[,;\\]/g, m => "\\" + m);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jim Carlson Piano//Shows//EN", "BEGIN:VEVENT",
+      `UID:${s.date}-${s.place.replace(/\W/g, "")}@jimcarlsonpiano.com`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+      `DTSTART;TZID=America/Chicago:${dt(s.date, s.start)}`, `DTEND;TZID=America/Chicago:${dt(s.date, s.end || s.start)}`,
+      `SUMMARY:${tx((s.act || "Jim Carlson") + " at " + s.place)}`, `LOCATION:${tx(s.address || s.place + ", " + s.town)}`,
+      "URL:https://jimcarlsonpiano.com/", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    const dl = document.createElement("a");
+    dl.href = url; dl.download = `${s.place.replace(/\W+/g, "-")}-${s.date}.ics`;
+    document.body.append(dl); dl.click(); dl.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
 
   // reviews (hidden until there are real ones)
   for (const el of $$("[data-reviews]")) {
@@ -118,6 +141,35 @@ const VIDEOS = [
     try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; }
     catch { b.textContent = "Select the text above and copy it"; }
   });
+
+  // song requests (songs page)
+  const req = document.querySelector("form.request");
+  if (req) {
+    const sel = req.elements.show;
+    const up = SHOWS.filter(s => parse(s.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
+    sel.insertAdjacentHTML("beforeend", up.map(s => `<option>${esc(parse(s.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}: ${esc(s.place)}, ${esc(s.town)}</option>`).join(""));
+    for (const li of $$(".songs li")) {
+      li.tabIndex = 0; li.title = "Request this song";
+      const pick = () => { req.elements.song.value = li.querySelector("b").textContent + " (" + (li.querySelector("span")?.textContent || "") + ")"; req.scrollIntoView({ behavior: "smooth", block: "center" }); req.elements.show.focus({ preventScroll: true }); };
+      li.addEventListener("click", pick);
+      li.addEventListener("keydown", e => { if (e.key === "Enter") pick(); });
+    }
+    const out = document.getElementById("req-result");
+    req.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!req.reportValidity()) return;
+      const d = Object.fromEntries(new FormData(req));
+      out.hidden = false;
+      try {
+        const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...d, _subject: `Song request: ${d.song} (${d.show})`, source: "jimcarlsonpiano.com song request" }) });
+        if (!r.ok) throw new Error(r.status);
+        out.className = "note"; out.innerHTML = `<b>Request sent.</b> I'll try to work in ${esc(d.song)}.`;
+        req.reset();
+      } catch {
+        out.className = "note err"; out.innerHTML = `<b>The request didn't go through.</b> Text it to <a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a> instead.`;
+      }
+    });
+  }
 
   // booking form
   const form = document.querySelector("form.book");
