@@ -17,7 +17,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Limelight&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=16">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Jim Carlson Piano", "url": "https://jimcarlsonpiano.com/", "image": "https://jimcarlsonpiano.com/img/stage-grand.jpg", "telephone": "+1-309-922-8098", "email": "jim@jimcarlsonpiano.com", "genre": ["Rock and roll", "Classic rock", "Piano bar", "Standards"], "areaServed": ["Wisconsin", "Illinois"], "sameAs": ["https://share.google/JGWwrnIUwVi0XO6yC", "https://www.jimandrobacoustic.com"], "address": {"@type": "PostalAddress", "addressLocality": "Milwaukee", "addressRegion": "WI", "addressCountry": "US"}}</script>
 <style>
 .hero{background:var(--booth-deep);padding:clamp(36px,6vw,72px) 0 clamp(48px,7vw,88px);position:relative;overflow:hidden}
@@ -31,6 +31,9 @@
   -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:9px;
   animation:bulbs 1.6s steps(2) infinite}
 @keyframes bulbs{50%{background-position:11px 11px}}
+.proof{list-style:none;margin:0 0 20px;padding:0;color:var(--brass);font-size:.98rem}
+.proof li{padding:5px 0 5px 1.3em;position:relative}
+.proof li::before{content:"";position:absolute;left:0;top:.95em;width:.55em;height:.55em;border-radius:50%;background:var(--cherry)}
 .sign h1{font-size:clamp(3.2rem,9vw,6.6rem);margin:0;color:var(--cream);text-shadow:0 0 18px rgba(238,75,99,.55),0 0 2px #fff}
 .sign p{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--brass);margin:.25em 0 0;max-width:none}
 .arch{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:4px solid var(--brass);box-shadow:0 0 0 10px var(--booth),0 0 0 12px rgba(220,174,76,.4)}
@@ -50,15 +53,17 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="./">Jim Carlson</a>
-<nav aria-label="Main"><a href="parties.html">Parties & weddings</a><a href="venues.html">Venues</a><a href="tribute.html">Tribute shows</a><a href="songs.html">Songs</a><a href="videos.html">Videos</a></nav>
+<nav aria-label="Main"><a href="parties.html">Parties & weddings</a><a href="venues.html">Venues</a><a href="tribute.html">Tribute shows</a><a href="songs.html">Songs</a><a href="videos.html">Videos</a><a href="press.html">Press</a></nav>
 <a class="btn" href="book.html">Check my date</a>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
 <div>
 <div class="sign"><h1>Jim Carlson</h1><p>Rock 'n' roll piano man</p></div>
-<p class="lead">Live piano and vocals for parties, supper clubs, taverns and Elvis tribute shows across Wisconsin. I bring the keyboard, the sound and the songs your crowd already knows.</p>
-<div class="btns"><a class="btn" href="book.html">Check my date</a><a class="btn ghost" data-phone href="tel:+13099228098">Call or text 309-922-8098</a></div>
+<p class="lead" style="color:var(--cream);font-size:1.3rem">Live piano and vocals that turn a room into a sing-along.</p>
+<p class="lead">Billy Joel to Johnny Cash, Elvis to Elton, every note played live. Sound included, from $300.</p>
+<ul class="proof"><li>Pianist for Elvis and Tom Jones tribute shows</li><li>Dragapalooza at PrideFest Milwaukee with Trixie Mattel</li><li>WAMI Best Cover Band nominee, 2026 and 2027</li></ul>
+<div class="btns"><a class="btn" href="book.html">Check my date</a><a class="btn ghost" href="#see-the-show" data-play>Watch Jim play</a><a class="btn ghost" href="press.html">Press and tech info</a></div>
 </div>
 <div class="arch"><img src="img/stage-grand.jpg" alt="Jim Carlson at a grand piano under blue stage light" fetchpriority="high"></div>
 </div></section>
@@ -75,7 +80,7 @@
 <section class="band deep" style="padding-block:0"><figure style="margin:0"><img src="img/musky-fest.jpg" alt="Jim Carlson on stage with a band at Musky Fest, a packed street crowd cheering behind them" loading="lazy" style="width:100%;max-height:640px;object-fit:cover;object-position:50% 45%"><figcaption class="wrap muted" style="padding-block:12px">On stage at Musky Fest. Jim is on the right.</figcaption></figure></section>
 
 <section class="band cream"><div class="wrap">
-<div class="split" style="margin-bottom:40px"><p class="credits">Played in bands that opened for <span>The Eagles</span> and <span>Pentatonix</span>. Played Dragapalooza at PrideFest Milwaukee with <span>Trixie Mattel</span> and <span>Ginger Minj</span>. Pianist for Elvis tribute artists Jesse Aron, Doug Church and Jimmy Holmes. WAMI Award nominee in 2026 and 2027.</p>
+<div class="split" style="margin-bottom:40px"><p class="credits">Played in bands that opened for <span>The Eagles</span> and <span>Pentatonix</span>. Played Dragapalooza at PrideFest Milwaukee with <span>Trixie Mattel</span> and <span>Ginger Minj</span>. Pianist for Elvis tribute artists Jesse Aron, Doug Church and Jimmy Holmes. WAMI Award nominee for Best Cover Band, 2026 and 2027, with the Jim &amp; Rob Acoustic Duo.</p>
 <figure style="margin:0"><div class="photo" style="aspect-ratio:1"><img src="img/pridefest-ginger.jpg" alt="Jim Carlson at the keyboard behind Ginger Minj on the Dragapalooza stage at PrideFest Milwaukee" loading="lazy"></div><figcaption class="muted" style="color:#5b3a2e;margin-top:8px">On keys behind Ginger Minj at Dragapalooza, PrideFest Milwaukee.</figcaption></figure></div>
 <div class="facts">
 <div><b>Sound included</b>Keyboard, PA and mic come with every solo and duo show.</div>
@@ -87,7 +92,7 @@
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>See the show</h2>
+<h2 id="see-the-show">See the show</h2>
 <div class="grid" data-videos="home"></div>
 <p style="margin-top:24px"><a href="videos.html">All videos</a></p>
 </div></section>
@@ -111,11 +116,11 @@
 <div class="keys" aria-hidden="true"></div>
 <footer><div class="wrap">
 <div><h3>Jim Carlson, piano man</h3><p>Live piano for parties, supper clubs, taverns and Elvis tribute shows across Wisconsin. Based in Milwaukee.</p></div>
-<div><h3>Book</h3><ul><li><a href="book.html">Check my date</a></li><li>Call or text <a data-phone href="tel:+13099228098">309-922-8098</a></li><li>Email <a data-email href="mailto:jim@jimcarlsonpiano.com">jim@jimcarlsonpiano.com</a></li><li><a href="venues.html">Booker info for venues</a></li><li><a href="tech.html">Tech rider and stage plot</a></li></ul></div>
+<div><h3>Book</h3><ul><li><a href="book.html">Check my date</a></li><li>Call or text <a data-phone href="tel:+13099228098">309-922-8098</a></li><li>Email <a data-email href="mailto:jim@jimcarlsonpiano.com">jim@jimcarlsonpiano.com</a></li><li><a href="venues.html">Booker info for venues</a></li><li><a href="tech.html">Tech rider and stage plot</a></li><li><a href="press.html">Press kit</a></li></ul></div>
 <div><h3>Elsewhere</h3><ul><li><a href="https://www.jimandrobacoustic.com">Jim &amp; Rob Acoustic Duo</a></li><li><a href="https://share.google/JGWwrnIUwVi0XO6yC" target="_blank" rel="noopener">Reviews on Google</a></li><li><a href="piano-studio.html">Piano studio for current students</a></li></ul></div>
 </div>
 <div class="wrap"><p class="small" style="margin-top:28px">&copy; 2026 Jim Carlson Piano</p></div>
 </footer>
-<script src="assets/site.js?v=15"></script>
+<script src="assets/site.js?v=16"></script>
 </body>
 </html>

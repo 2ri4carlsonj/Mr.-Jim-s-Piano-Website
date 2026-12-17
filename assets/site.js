@@ -103,6 +103,22 @@ const VIDEOS = [
     b.append(f);
   });
 
+  // "Watch Jim play": scroll to the home videos and start the first one
+  for (const a of $$("[data-play]")) a.addEventListener("click", e => {
+    const v = document.querySelector("#see-the-show ~ [data-videos] .vid") || document.querySelector(".vid");
+    if (!v) return;
+    e.preventDefault();
+    v.scrollIntoView({ behavior: "smooth", block: "center" });
+    v.click();
+  });
+
+  // copy buttons (press bios)
+  for (const b of $$("[data-copy]")) b.addEventListener("click", async () => {
+    const txt = document.getElementById(b.dataset.copy)?.textContent || "";
+    try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; }
+    catch { b.textContent = "Select the text above and copy it"; }
+  });
+
   // booking form
   const form = document.querySelector("form.book");
   if (form) {
