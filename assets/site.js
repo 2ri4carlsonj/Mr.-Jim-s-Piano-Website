@@ -68,6 +68,22 @@ const VIDEOS = [
       el.outerHTML = '<p class="muted">No public dates on the calendar right now. Private bookings are open, so check your date below.</p>';
       continue;
     }
+    if (el.hasAttribute("data-ld")) {
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify(up.map(s => ({
+        "@context": "https://schema.org", "@type": "MusicEvent",
+        name: `${s.act || "Jim Carlson"} at ${s.place}`,
+        startDate: s.start ? `${s.date}T${s.start}:00-06:00` : s.date,
+        ...(s.end ? { endDate: `${s.date}T${s.end}:00-06:00` } : {}),
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: s.place, address: s.address || s.town },
+        performer: { "@type": "MusicGroup", name: s.act || "Jim Carlson" },
+        url: "https://jimcarlsonpiano.com/shows.html",
+      })));
+      document.head.append(ld);
+    }
     el.innerHTML = up.map(s => {
       const d = parse(s.date);
       const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
