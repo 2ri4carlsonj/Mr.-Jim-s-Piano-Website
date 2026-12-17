@@ -10,6 +10,7 @@ const SITE = {
   // and paste its endpoint URL here.
   bookingEmail: "jim@jimcarlsonpiano.com",
   formEndpoint: "https://formspree.io/f/xnpngylq", // shared with jimandrobacoustic.com
+  googleProfile: "https://share.google/JGWwrnIUwVi0XO6yC", // Google Business Profile (reviews)
 };
 
 // Public shows. Past dates hide themselves automatically.
@@ -77,6 +78,7 @@ const VIDEOS = [
   for (const el of $$("[data-reviews]")) {
     const box = el.closest("[data-reviews-band]") || el;
     if (!REVIEWS.length) { box.hidden = true; continue; }
+    if (SITE.googleProfile && !box.querySelector(".greview")) box.querySelector(".wrap").insertAdjacentHTML("beforeend", `<p class="greview" style="margin-top:24px"><a href="${esc(SITE.googleProfile)}" target="_blank" rel="noopener">Read more reviews or leave one on Google</a></p>`);
     el.innerHTML = REVIEWS.map(r => `<blockquote>${esc(r.text)}<cite>${esc(r.name)}${r.event ? ", " + esc(r.event) : ""}</cite></blockquote>`).join("");
   }
 
