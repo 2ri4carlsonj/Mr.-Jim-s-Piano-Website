@@ -25,7 +25,7 @@ const SHOWS = [
 // The reviews section stays hidden until this list has at least one entry.
 // { text: "…", name: "Sue K.", event: "60th birthday, Brookfield" }
 const REVIEWS = [
-  { text: "Hey Jim, I just wanted to let you know that I received so many comments and compliments about the piano player! Thank you so much for helping to make the party special. I appreciate you.", name: "KA" },
+  { text: "Hey Jim, I just wanted to let you know that I received so many comments and compliments about the piano player! Thank you so much for helping to make the party special. I appreciate you.", name: "KA", event: "private party" },
 ];
 
 // Videos (YouTube ids). "use" tells a buyer which clip to watch.
