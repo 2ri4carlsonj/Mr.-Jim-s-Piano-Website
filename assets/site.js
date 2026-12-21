@@ -44,12 +44,23 @@ const VIDEOS = [
   { id: "-HUoTdRpKjA", start: 74, title: "Saturday Night's Alright", use: "Rock 'n' roll piano", home: true },
 ];
 
+// Spanish labels for the video list (pages under /es/)
+const VIDEO_USE_ES = {
+  "Broadway: Milwaukee talent show": "Broadway: concurso de talentos de Milwaukee",
+  "Sing-along with the Jim & Rob Acoustic Duo": "Para cantar con el Jim & Rob Acoustic Duo",
+  "Classical: Judson University": "Clásica: Judson University",
+  "Disney: Summerfest grounds, Milwaukee, 2019": "Disney: recinto de Summerfest, Milwaukee, 2019",
+  "Rock 'n' roll piano": "Piano de rock 'n' roll",
+};
+
 /* ------------------------------------------------------------------
    Site code below. No need to edit.
 ------------------------------------------------------------------- */
 {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $$ = s => document.querySelectorAll(s);
+  const ES = document.documentElement.lang === "es";
+  const LOC = ES ? "es-US" : "en-US";
   const today = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 
@@ -68,7 +79,7 @@ const VIDEOS = [
     const max = Number(el.dataset.shows) || 99;
     const up = SHOWS.filter(s => parse(s.date) >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, max);
     if (!up.length) {
-      el.outerHTML = '<p class="muted">No public dates on the calendar right now. Private bookings are open, so check your date below.</p>';
+      el.outerHTML = `<p class="muted">${ES ? "No hay fechas abiertas al público por ahora. Las contrataciones privadas siguen abiertas: consulta tu fecha más abajo." : "No public dates on the calendar right now. Private bookings are open, so check your date below."}</p>`;
       continue;
     }
     const off = s => { const z = new Intl.DateTimeFormat("en-US", { timeZone: s.tz || "America/Chicago", timeZoneName: "longOffset" }).formatToParts(new Date(`${s.date}T12:00:00Z`)).find(p => p.type === "timeZoneName").value.replace("GMT", ""); return z || "+00:00"; };
@@ -90,9 +101,9 @@ const VIDEOS = [
     }
     el.innerHTML = up.map(s => {
       const d = parse(s.date);
-      const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-      const t = s.start ? new Date(`2000-01-01T${s.start}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + (s.tz === "America/New_York" ? " ET" : "") : "";
-      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || "Jim Carlson, solo piano")}${t ? ", " + esc(t) : ""}</div>${s.start ? `<a href="#" class="addcal" data-i="${SHOWS.indexOf(s)}">Add to my calendar</a>` : ""}${s.tickets ? ` <a href="${esc(s.tickets)}" target="_blank" rel="noopener">Tickets</a>` : ""}</div></li>`;
+      const label = d.toLocaleDateString(LOC, { weekday: "short", month: "short", day: "numeric" });
+      const t = s.start ? new Date(`2000-01-01T${s.start}`).toLocaleTimeString(LOC, { hour: "numeric", minute: "2-digit" }) + (s.tz === "America/New_York" ? " ET" : "") : "";
+      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || (ES ? "Jim Carlson, piano solista" : "Jim Carlson, solo piano"))}${t ? ", " + esc(t) : ""}</div>${s.start ? `<a href="#" class="addcal" data-i="${SHOWS.indexOf(s)}">${ES ? "Agregar a mi calendario" : "Add to my calendar"}</a>` : ""}${s.tickets ? ` <a href="${esc(s.tickets)}" target="_blank" rel="noopener">${ES ? "Entradas" : "Tickets"}</a>` : ""}</div></li>`;
     }).join("");
   }
 
@@ -121,7 +132,7 @@ const VIDEOS = [
   for (const el of $$("[data-reviews]")) {
     const box = el.closest("[data-reviews-band]") || el;
     if (!REVIEWS.length) { box.hidden = true; continue; }
-    if (SITE.googleProfile && !box.querySelector(".greview")) box.querySelector(".wrap").insertAdjacentHTML("beforeend", `<p class="greview" style="margin-top:24px"><a href="${esc(SITE.googleProfile)}" target="_blank" rel="noopener">Read more reviews or leave one on Google</a></p>`);
+    if (SITE.googleProfile && !box.querySelector(".greview")) box.querySelector(".wrap").insertAdjacentHTML("beforeend", `<p class="greview" style="margin-top:24px"><a href="${esc(SITE.googleProfile)}" target="_blank" rel="noopener">${ES ? "Lee más reseñas o deja la tuya en Google" : "Read more reviews or leave one on Google"}</a></p>`);
     el.innerHTML = REVIEWS.map(r => `<blockquote>${esc(r.text)}<cite>${esc(r.name)}${r.event ? ", " + esc(r.event) : ""}</cite></blockquote>`).join("");
   }
 
@@ -131,8 +142,8 @@ const VIDEOS = [
     el.innerHTML = list.map((v, i) => `<div>
       <button class="vid" type="button" data-id="${esc(v.id)}" data-start="${esc(v.start || 0)}"
         style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg')"
-        aria-label="Play video: ${esc(v.title)} ${i + 1}"></button>
-      <div class="vcap"><b>${esc(v.title)}</b>${v.use ? `<span class="muted">${esc(v.use)}</span>` : ""}</div></div>`).join("");
+        aria-label="${ES ? "Reproducir video" : "Play video"}: ${esc(v.title)} ${i + 1}"></button>
+      <div class="vcap"><b>${esc(v.title)}</b>${v.use ? `<span class="muted">${esc(ES ? (VIDEO_USE_ES[v.use] || v.use) : v.use)}</span>` : ""}</div></div>`).join("");
   }
   document.addEventListener("click", e => {
     const b = e.target.closest(".vid");
@@ -158,8 +169,8 @@ const VIDEOS = [
   // copy buttons (press bios)
   for (const b of $$("[data-copy]")) b.addEventListener("click", async () => {
     const txt = document.getElementById(b.dataset.copy)?.textContent || "";
-    try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; }
-    catch { b.textContent = "Select the text above and copy it"; }
+    try { await navigator.clipboard.writeText(txt); b.textContent = ES ? "Copiado" : "Copied"; }
+    catch { b.textContent = ES ? "Selecciona el texto de arriba y cópialo" : "Select the text above and copy it"; }
   });
 
   // song requests (songs page)
@@ -167,9 +178,9 @@ const VIDEOS = [
   if (req) {
     const sel = req.elements.show;
     const up = SHOWS.filter(s => parse(s.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
-    sel.insertAdjacentHTML("beforeend", up.map(s => `<option>${esc(parse(s.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}: ${esc(s.place)}, ${esc(s.town)}</option>`).join(""));
+    sel.insertAdjacentHTML("beforeend", up.map(s => `<option>${esc(parse(s.date).toLocaleDateString(LOC, { weekday: "short", month: "short", day: "numeric" }))}: ${esc(s.place)}, ${esc(s.town)}</option>`).join(""));
     for (const li of $$(".songs li")) {
-      li.tabIndex = 0; li.title = "Request this song";
+      li.tabIndex = 0; li.title = ES ? "Pedir esta canción" : "Request this song";
       const pick = () => { req.elements.song.value = li.querySelector("b").textContent + " (" + (li.querySelector("span")?.textContent || "") + ")"; req.scrollIntoView({ behavior: "smooth", block: "center" }); req.elements.show.focus({ preventScroll: true }); };
       li.addEventListener("click", pick);
       li.addEventListener("keydown", e => { if (e.key === "Enter") pick(); });
@@ -183,10 +194,10 @@ const VIDEOS = [
       try {
         const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...d, _subject: `Song request: ${d.song} (${d.show})`, source: "jimcarlsonpiano.com song request" }) });
         if (!r.ok) throw new Error(r.status);
-        out.className = "note"; out.innerHTML = `<b>Request sent.</b> I'll try to work in ${esc(d.song)}.`;
+        out.className = "note"; out.innerHTML = ES ? `<b>Pedido enviado.</b> Intentaré incluir ${esc(d.song)}.` : `<b>Request sent.</b> I'll try to work in ${esc(d.song)}.`;
         req.reset();
       } catch {
-        out.className = "note err"; out.innerHTML = `<b>The request didn't go through.</b> Text it to <a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a> instead.`;
+        out.className = "note err"; out.innerHTML = (ES ? `<b>El pedido no se pudo enviar.</b> Mándalo por mensaje al ` : `<b>The request didn't go through.</b> Text it to `) + `<a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a>` + (ES ? "." : " instead.");
       }
     });
   }
@@ -208,21 +219,21 @@ const VIDEOS = [
         `${data.name}  |  ${data.email}  |  ${data.phone || ""}`,
       ];
       const show = (html, err) => { out.hidden = false; out.className = "note full" + (err ? " err" : ""); out.innerHTML = html; out.scrollIntoView({ block: "nearest" }); };
-      const fallback = `Call or text <a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a> with your date and I'll get right back to you.`;
+      const fallback = ES ? `Llama o escribe al <a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a> con tu fecha y te respondo enseguida.` : `Call or text <a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a> with your date and I'll get right back to you.`;
       if (SITE.formEndpoint) {
         try {
           const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...data, _subject: `jimcarlsonpiano.com inquiry: ${data.type} on ${data.date}`, source: "jimcarlsonpiano.com" }) });
           if (!r.ok) throw new Error(r.status);
           form.reset();
-          show(`<b>Got it.</b> I'll reply about ${esc(data.date)} within a day. For anything urgent, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}`);
+          show(ES ? `<b>Recibido.</b> Te respondo sobre el ${esc(data.date)} en menos de un día. Si es urgente, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}` : `<b>Got it.</b> I'll reply about ${esc(data.date)} within a day. For anything urgent, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}`);
         } catch {
-          show(`<b>The form didn't go through.</b> ${fallback}`, true);
+          show(ES ? `<b>El formulario no se pudo enviar.</b> ${fallback}` : `<b>The form didn't go through.</b> ${fallback}`, true);
         }
       } else if (SITE.bookingEmail) {
         location.href = `mailto:${SITE.bookingEmail}?subject=${encodeURIComponent(`Booking inquiry: ${data.type} on ${data.date}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
-        show(`Your email app should open with the details filled in. Press send there. If nothing opened, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}`);
+        show(ES ? `Tu aplicación de correo debería abrirse con los datos. Presiona enviar allí. Si no se abrió nada, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}` : `Your email app should open with the details filled in. Press send there. If nothing opened, ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}`);
       } else {
-        show(`<b>Online booking isn't switched on yet.</b> ${fallback}`, true);
+        show(ES ? `<b>Las reservas en línea aún no están activas.</b> ${fallback}` : `<b>Online booking isn't switched on yet.</b> ${fallback}`, true);
       }
     });
   }
