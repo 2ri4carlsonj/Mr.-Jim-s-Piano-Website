@@ -81,7 +81,7 @@ const VIDEOS = [
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: s.place, address: s.address || s.town },
         performer: { "@type": "MusicGroup", name: s.act || "Jim Carlson" },
-        url: "https://jimcarlsonpiano.com/shows.html",
+        url: "https://jimcarlsonpiano.com/shows",
       })));
       document.head.append(ld);
     }
