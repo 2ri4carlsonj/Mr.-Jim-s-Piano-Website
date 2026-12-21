@@ -16,9 +16,10 @@ const SITE = {
 // Public shows. Past dates hide themselves automatically.
 const SHOWS = [
   // start/end are 24-hour local times; address shows in the calendar event
+  // tz: only for shows outside Central time, e.g. "America/New_York"
   { date: "2026-12-19", start: "19:00", end: "22:00", place: "Cousins Bar and Grill", town: "Plain, WI", address: "1090 Main St, Plain, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2026-12-27", start: "14:00", end: "17:00", place: "Ooga Brewing", town: "Beaver Dam, WI", address: "301 S Spring St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo" },
-  { date: "2027-01-23", place: "Terre Haute Casino Resort", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonathan Lyons" }, // time TBD; Terre Haute is Eastern time
+  { date: "2027-01-23", start: "20:00", tz: "America/New_York", place: "Terre Haute Casino Resort (Sycamore Event Center)", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonny Lyons", tickets: "https://www.terrehautecasino.com/entertainment/" },
   { date: "2027-02-06", start: "15:00", end: "18:00", place: "The Dam Tavern", town: "Beaver Dam, WI", address: "436 Madison St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2027-02-12", start: "20:00", end: "23:00", place: "Salute To Everyone", town: "Manitowoc, WI", address: "1107 S 10th St, Manitowoc, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2027-02-13", start: "20:00", end: "23:00", place: "Spirits on State St", town: "Fox Lake, WI", address: "302 W State St, Fox Lake, WI", act: "Jim & Rob Acoustic Duo" },
@@ -70,14 +71,15 @@ const VIDEOS = [
       el.outerHTML = '<p class="muted">No public dates on the calendar right now. Private bookings are open, so check your date below.</p>';
       continue;
     }
+    const off = s => { const z = new Intl.DateTimeFormat("en-US", { timeZone: s.tz || "America/Chicago", timeZoneName: "longOffset" }).formatToParts(new Date(`${s.date}T12:00:00Z`)).find(p => p.type === "timeZoneName").value.replace("GMT", ""); return z || "+00:00"; };
     if (el.hasAttribute("data-ld")) {
       const ld = document.createElement("script");
       ld.type = "application/ld+json";
       ld.textContent = JSON.stringify(up.map(s => ({
         "@context": "https://schema.org", "@type": "MusicEvent",
         name: `${s.act || "Jim Carlson"} at ${s.place}`,
-        startDate: s.start ? `${s.date}T${s.start}:00-06:00` : s.date,
-        ...(s.end ? { endDate: `${s.date}T${s.end}:00-06:00` } : {}),
+        startDate: s.start ? `${s.date}T${s.start}:00${off(s)}` : s.date,
+        ...(s.end ? { endDate: `${s.date}T${s.end}:00${off(s)}` } : {}),
         eventStatus: "https://schema.org/EventScheduled",
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: s.place, address: s.address || s.town },
@@ -89,8 +91,8 @@ const VIDEOS = [
     el.innerHTML = up.map(s => {
       const d = parse(s.date);
       const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-      const t = s.start ? new Date(`2000-01-01T${s.start}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
-      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || "Jim Carlson, solo piano")}${t ? ", " + esc(t) : ""}</div>${s.start ? `<a href="#" class="addcal" data-i="${SHOWS.indexOf(s)}">Add to my calendar</a>` : ""}</div></li>`;
+      const t = s.start ? new Date(`2000-01-01T${s.start}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + (s.tz === "America/New_York" ? " ET" : "") : "";
+      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || "Jim Carlson, solo piano")}${t ? ", " + esc(t) : ""}</div>${s.start ? `<a href="#" class="addcal" data-i="${SHOWS.indexOf(s)}">Add to my calendar</a>` : ""}${s.tickets ? ` <a href="${esc(s.tickets)}" target="_blank" rel="noopener">Tickets</a>` : ""}</div></li>`;
     }).join("");
   }
 
@@ -105,7 +107,7 @@ const VIDEOS = [
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jim Carlson Piano//Shows//EN", "BEGIN:VEVENT",
       `UID:${s.date}-${s.place.replace(/\W/g, "")}@jimcarlsonpiano.com`,
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-      `DTSTART;TZID=America/Chicago:${dt(s.date, s.start)}`, `DTEND;TZID=America/Chicago:${dt(s.date, s.end || s.start)}`,
+      `DTSTART;TZID=${s.tz || "America/Chicago"}:${dt(s.date, s.start)}`, `DTEND;TZID=${s.tz || "America/Chicago"}:${dt(s.date, s.end || s.start)}`,
       `SUMMARY:${tx((s.act || "Jim Carlson") + " at " + s.place)}`, `LOCATION:${tx(s.address || s.place + ", " + s.town)}`,
       "URL:https://jimcarlsonpiano.com/", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
