@@ -18,9 +18,10 @@ const SHOWS = [
   // start/end are 24-hour local times; address shows in the calendar event
   // tz: only for shows outside Central time, e.g. "America/New_York"
   // free: true only if the venue confirms no cover charge (tells Google admission is $0)
+  // price: lowest ticket price in dollars (for Google); note/noteEs: short line shown on the page
   { date: "2026-12-19", start: "19:00", end: "22:00", place: "Cousins Bar and Grill", town: "Plain, WI", address: "1090 Main St, Plain, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2026-12-27", start: "14:00", end: "17:00", place: "Ooga Brewing", town: "Beaver Dam, WI", address: "301 S Spring St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
-  { date: "2027-01-23", start: "20:00", end: "22:00" /* estimate */, tz: "America/New_York", place: "Terre Haute Casino Resort (Sycamore Event Center)", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonny Lyons", tickets: "https://www.terrehautecasino.com/entertainment/" },
+  { date: "2027-01-23", start: "20:00", end: "22:00" /* estimate */, tz: "America/New_York", place: "Terre Haute Casino Resort (Sycamore Event Center)", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonny Lyons", tickets: "https://www.ticketmaster.com/elvis-tribute-show-ages-21-over-terre-haute-indiana-01-23-2027/event/05006557DD50B5B3", price: 20, note: "21+, doors 6:30 PM", noteEs: "Mayores de 21 años, puertas 6:30 p. m." },
   { date: "2027-02-06", start: "15:00", end: "18:00", place: "The Dam Tavern", town: "Beaver Dam, WI", address: "436 Madison St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
   { date: "2027-02-12", start: "20:00", end: "23:00", place: "Salute To Everyone", town: "Manitowoc, WI", address: "1107 S 10th St, Manitowoc, WI", act: "Jim & Rob Acoustic Duo", free: true },
   { date: "2027-02-13", start: "20:00", end: "23:00", place: "Spirits on State St", town: "Fox Lake, WI", address: "302 W State St, Fox Lake, WI", act: "Jim & Rob Acoustic Duo", free: true },
@@ -99,7 +100,7 @@ const VIDEO_USE_ES = {
         organizer: { "@type": "Organization", name: s.place },
         description: `${s.act || "Jim Carlson, solo piano"}, live at ${s.place} in ${s.town}.`,
         image: [`https://jimcarlsonpiano.com/img/${/Rob/.test(s.act) ? "duo-portrait" : /Elvis/.test(s.act) ? "elvis-show" : "stage-grand"}.jpg`],
-        ...(s.tickets || s.free ? { offers: { "@type": "Offer", url: s.tickets || "https://jimcarlsonpiano.com/shows", ...(s.free ? { price: 0, priceCurrency: "USD" } : {}) } } : {}),
+        ...(s.tickets || s.free ? { offers: { "@type": "Offer", url: s.tickets || "https://jimcarlsonpiano.com/shows", ...(s.free || s.price ? { price: s.free ? 0 : s.price, priceCurrency: "USD" } : {}) } } : {}),
         url: "https://jimcarlsonpiano.com/shows",
       })));
       document.head.append(ld);
@@ -108,7 +109,7 @@ const VIDEO_USE_ES = {
       const d = parse(s.date);
       const label = d.toLocaleDateString(LOC, { weekday: "short", month: "short", day: "numeric" });
       const t = s.start ? new Date(`2000-01-01T${s.start}`).toLocaleTimeString(LOC, { hour: "numeric", minute: "2-digit" }) + (s.tz === "America/New_York" ? " ET" : "") : "";
-      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || (ES ? "Jim Carlson, piano solista" : "Jim Carlson, solo piano"))}${t ? ", " + esc(t) : ""}</div>${s.start ? `<a href="#" class="addcal" data-i="${SHOWS.indexOf(s)}">${ES ? "Agregar a mi calendario" : "Add to my calendar"}</a>` : ""}${s.tickets ? ` <a href="${esc(s.tickets)}" target="_blank" rel="noopener">${ES ? "Entradas" : "Tickets"}</a>` : ""}</div></li>`;
+      return `<li><time datetime="${esc(s.date)}">${esc(label)}</time><div><b>${esc(s.place)}</b>, ${esc(s.town)}<div class="who">${esc(s.act || (ES ? "Jim Carlson, piano solista" : "Jim Carlson, solo piano"))}${t ? ", " + esc(t) : ""}${s.note ? "<br>" + esc(ES ? s.noteEs || s.note : s.note) : ""}</div>${s.start ? `<a href="#" class="addcal" data-i="${SHOWS.indexOf(s)}">${ES ? "Agregar a mi calendario" : "Add to my calendar"}</a>` : ""}${s.tickets ? ` <a href="${esc(s.tickets)}" target="_blank" rel="noopener">${ES ? "Entradas" : "Tickets"}</a>` : ""}</div></li>`;
     }).join("");
   }
 
