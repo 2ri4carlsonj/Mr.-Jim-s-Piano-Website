@@ -24,14 +24,17 @@ const SHOWS = [
   // free: true only if the venue confirms no cover charge (tells Google admission is $0)
   // price: lowest ticket price in dollars (for Google); note/noteEs: short line shown on the page
   // noTips: true hides the tip jar after a song request for that show
+  // listed: date the show went public (Google reads it as when admission/tickets became available)
+  // onSale: ticket on-sale date, if different from listed (ticketed shows)
+  // venueUrl: the venue's own website; without it, Google is told the act's own site organizes the listing
   { date: "2026-12-19", start: "19:00", end: "22:00", place: "Cousins Bar and Grill", town: "Plain, WI", address: "1090 Main St, Plain, WI", act: "Jim & Rob Acoustic Duo" },
-  { date: "2026-12-27", start: "14:30", end: "17:30", place: "Ooga Brewing", town: "Beaver Dam, WI", address: "301 S Spring St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
-  { date: "2027-01-23", start: "20:00", end: "22:00" /* estimate */, tz: "America/New_York", place: "Terre Haute Casino Resort (Sycamore Event Center)", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonny Lyons", tickets: "https://www.ticketmaster.com/elvis-tribute-show-ages-21-over-terre-haute-indiana-01-23-2027/event/05006557DD50B5B3", price: 20, noTips: true, note: "21+, doors 6:30 PM", noteEs: "Mayores de 21 años, puertas 6:30 p. m." },
-  { date: "2027-02-06", start: "15:00", end: "18:00", place: "The Dam Tavern", town: "Beaver Dam, WI", address: "436 Madison St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
-  { date: "2027-02-12", start: "20:00", end: "23:00", place: "Salute To Everyone", town: "Manitowoc, WI", address: "1107 S 10th St, Manitowoc, WI", act: "Jim & Rob Acoustic Duo", free: true },
-  { date: "2027-02-13", start: "20:00", end: "23:00", place: "Spirits on State St", town: "Fox Lake, WI", address: "302 W State St, Fox Lake, WI", act: "Jim & Rob Acoustic Duo", free: true },
-  { date: "2027-02-27", start: "18:00", end: "21:00" /* estimate */, place: "Our Bar", town: "Waupun, WI", address: "433 E Main St, Waupun, WI", act: "Jim & Rob Acoustic Duo" },
-  { date: "2027-04-16", start: "19:00", end: "22:00", place: "Riley Tavern", town: "Verona, WI", address: "8205 Klevenville-Riley Rd, Verona, WI", act: "Jim & Rob Acoustic Duo", free: true },
+  { date: "2026-12-27", start: "14:30", end: "17:30", listed: "2026-12-17", place: "Ooga Brewing", town: "Beaver Dam, WI", address: "301 S Spring St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
+  { date: "2027-01-23", start: "20:00", end: "22:00" /* estimate */, tz: "America/New_York", listed: "2026-12-21", place: "Terre Haute Casino Resort (Sycamore Event Center)", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonny Lyons", tickets: "https://www.ticketmaster.com/elvis-tribute-show-ages-21-over-terre-haute-indiana-01-23-2027/event/05006557DD50B5B3", price: 20, noTips: true, note: "21+, doors 6:30 PM", noteEs: "Mayores de 21 años, puertas 6:30 p. m." },
+  { date: "2027-02-06", start: "15:00", end: "18:00", listed: "2026-12-17", place: "The Dam Tavern", town: "Beaver Dam, WI", address: "436 Madison St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
+  { date: "2027-02-12", start: "20:00", end: "23:00", listed: "2026-12-16", place: "Salute To Everyone", town: "Manitowoc, WI", address: "1107 S 10th St, Manitowoc, WI", act: "Jim & Rob Acoustic Duo", free: true },
+  { date: "2027-02-13", start: "20:00", end: "23:00", listed: "2026-12-17", place: "Spirits on State St", town: "Fox Lake, WI", address: "302 W State St, Fox Lake, WI", act: "Jim & Rob Acoustic Duo", free: true },
+  { date: "2027-02-27", start: "18:00", end: "21:00" /* estimate */, listed: "2026-12-24", place: "Our Bar", town: "Waupun, WI", address: "433 E Main St, Waupun, WI", act: "Jim & Rob Acoustic Duo" },
+  { date: "2027-04-16", start: "19:00", end: "22:00", listed: "2026-12-17", place: "Riley Tavern", town: "Verona, WI", address: "8205 Klevenville-Riley Rd, Verona, WI", act: "Jim & Rob Acoustic Duo", free: true },
 ];
 
 // Reviews: paste real ones only, with the person's name and the event.
@@ -103,10 +106,14 @@ const VIDEO_USE_ES = {
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: s.place, address: s.address || s.town },
         performer: { "@type": "MusicGroup", name: s.act || "Jim Carlson" },
-        organizer: { "@type": "Organization", name: s.place },
+        organizer: s.venueUrl
+          ? { "@type": "Organization", name: s.place, url: s.venueUrl }
+          : /Rob/.test(s.act)
+            ? { "@type": "MusicGroup", name: "Jim & Rob Acoustic Duo", url: "https://jimandrobacoustic.com/" }
+            : { "@type": "Person", name: "Jim Carlson", url: "https://jimcarlsonpiano.com/" },
         description: `${s.act || "Jim Carlson, solo piano"}, live at ${s.place} in ${s.town}.`,
         image: [`https://jimcarlsonpiano.com/img/${/Rob/.test(s.act) ? "duo-portrait" : /Elvis/.test(s.act) ? "elvis-show" : "stage-grand"}.jpg`],
-        ...(s.tickets || s.free ? { offers: { "@type": "Offer", url: s.tickets || "https://jimcarlsonpiano.com/shows", ...(s.free || s.price ? { price: s.free ? 0 : s.price, priceCurrency: "USD" } : {}) } } : {}),
+        ...(s.tickets || s.free ? { offers: { "@type": "Offer", url: s.tickets || "https://jimcarlsonpiano.com/shows", ...(s.free || s.price ? { price: s.free ? 0 : s.price, priceCurrency: "USD" } : {}), availability: "https://schema.org/InStock", ...(s.onSale || s.listed ? { validFrom: `${s.onSale || s.listed}T00:00:00${off(s)}` } : {}) } } : {}),
         url: "https://jimcarlsonpiano.com/shows",
       })));
       document.head.append(ld);
