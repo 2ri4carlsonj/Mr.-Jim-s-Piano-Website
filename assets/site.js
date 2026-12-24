@@ -11,6 +11,9 @@ const SITE = {
   bookingEmail: "jim@jimcarlsonpiano.com",
   formEndpoint: "https://formspree.io/f/xnpngylq", // shared with jimandrobacoustic.com
   googleProfile: "https://share.google/JGWwrnIUwVi0XO6yC", // Google Business Profile (reviews)
+  // Tip jar on the Songs page. Leave one empty to hide that button row.
+  venmo: "Jim-Carlson-12",
+  paypal: "tipthepianoman",
 };
 
 // Public shows. Past dates hide themselves automatically.
@@ -19,9 +22,10 @@ const SHOWS = [
   // tz: only for shows outside Central time, e.g. "America/New_York"
   // free: true only if the venue confirms no cover charge (tells Google admission is $0)
   // price: lowest ticket price in dollars (for Google); note/noteEs: short line shown on the page
+  // noTips: true hides the tip jar after a song request for that show
   { date: "2026-12-19", start: "19:00", end: "22:00", place: "Cousins Bar and Grill", town: "Plain, WI", address: "1090 Main St, Plain, WI", act: "Jim & Rob Acoustic Duo" },
   { date: "2026-12-27", start: "14:30", end: "17:30", place: "Ooga Brewing", town: "Beaver Dam, WI", address: "301 S Spring St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
-  { date: "2027-01-23", start: "20:00", end: "22:00" /* estimate */, tz: "America/New_York", place: "Terre Haute Casino Resort (Sycamore Event Center)", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonny Lyons", tickets: "https://www.ticketmaster.com/elvis-tribute-show-ages-21-over-terre-haute-indiana-01-23-2027/event/05006557DD50B5B3", price: 20, note: "21+, doors 6:30 PM", noteEs: "Mayores de 21 años, puertas 6:30 p. m." },
+  { date: "2027-01-23", start: "20:00", end: "22:00" /* estimate */, tz: "America/New_York", place: "Terre Haute Casino Resort (Sycamore Event Center)", town: "Terre Haute, IN", address: "4500 E Margaret Dr, Terre Haute, IN", act: "Elvis tribute with Jonny Lyons", tickets: "https://www.ticketmaster.com/elvis-tribute-show-ages-21-over-terre-haute-indiana-01-23-2027/event/05006557DD50B5B3", price: 20, noTips: true, note: "21+, doors 6:30 PM", noteEs: "Mayores de 21 años, puertas 6:30 p. m." },
   { date: "2027-02-06", start: "15:00", end: "18:00", place: "The Dam Tavern", town: "Beaver Dam, WI", address: "436 Madison St, Beaver Dam, WI", act: "Jim & Rob Acoustic Duo", free: true },
   { date: "2027-02-12", start: "20:00", end: "23:00", place: "Salute To Everyone", town: "Manitowoc, WI", address: "1107 S 10th St, Manitowoc, WI", act: "Jim & Rob Acoustic Duo", free: true },
   { date: "2027-02-13", start: "20:00", end: "23:00", place: "Spirits on State St", town: "Fox Lake, WI", address: "302 W State St, Fox Lake, WI", act: "Jim & Rob Acoustic Duo", free: true },
@@ -179,6 +183,18 @@ const VIDEO_USE_ES = {
     catch { b.textContent = ES ? "Selecciona el texto de arriba y cópialo" : "Select the text above and copy it"; }
   });
 
+  // tip jar: links that open Venmo or PayPal with the amount filled in
+  const tipJar = song => {
+    const memo = encodeURIComponent(song ? `Tip for Jim: ${song}`.slice(0, 120) : "Tip for Jim");
+    const row = (name, url) => `<div class="tiprow"><b>${name}</b>${[5, 10, 20, 0].map(n => `<a href="${esc(url(n))}" target="_blank" rel="noopener" aria-label="${ES ? "Propina por" : "Tip with"} ${name}${n ? ` $${n}` : ES ? ", otra cantidad" : ", other amount"}">${n ? "$" + n : ES ? "Otra" : "Other"}</a>`).join("")}</div>`;
+    return (SITE.venmo ? row("Venmo", n => `https://venmo.com/${SITE.venmo}?txn=pay${n ? `&amount=${n}` : ""}&note=${memo}`) : "")
+      + (SITE.paypal ? row("PayPal", n => `https://www.paypal.com/paypalme/${SITE.paypal}${n ? `/${n}` : ""}`) : "");
+  };
+  for (const el of $$("[data-tips]")) {
+    if (!SITE.venmo && !SITE.paypal) { el.hidden = true; continue; }
+    el.querySelector("[data-tiprows]").innerHTML = tipJar();
+  }
+
   // song requests (songs page)
   const req = document.querySelector("form.request");
   if (req) {
@@ -201,6 +217,8 @@ const VIDEO_USE_ES = {
         const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...d, _subject: `Song request: ${d.song} (${d.show})`, source: "jimcarlsonpiano.com song request" }) });
         if (!r.ok) throw new Error(r.status);
         out.className = "note"; out.innerHTML = ES ? `<b>Pedido enviado.</b> Intentaré incluir ${esc(d.song)}.` : `<b>Request sent.</b> I'll try to work in ${esc(d.song)}.`;
+        const at = up.find(s => d.show.includes(s.place)); for (const j of $$("[data-tips]")) j.hidden = true;
+        if (!at?.noTips && (SITE.venmo || SITE.paypal)) out.insertAdjacentHTML("beforeend", `<p class="tipask">${ES ? "¿Quieres dejar una propina? Es opcional." : "Want to tip the piano man? It's optional."}</p>${tipJar(d.song)}`);
         req.reset();
       } catch {
         out.className = "note err"; out.innerHTML = (ES ? `<b>El pedido no se pudo enviar.</b> Mándalo por mensaje al ` : `<b>The request didn't go through.</b> Text it to `) + `<a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a>` + (ES ? "." : " instead.");
@@ -209,7 +227,7 @@ const VIDEO_USE_ES = {
   }
 
   // booking form
-  const form = document.querySelector("form.book");
+  const form = document.querySelector("form.book:not(.request)");
   if (form) {
     const out = document.getElementById("form-result");
     const qs = new URLSearchParams(location.search);

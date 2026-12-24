@@ -120,3 +120,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--cherry);outline-
 details.faq{border-bottom:1px solid rgba(74,18,32,.2);padding:14px 0}
 details.faq summary{cursor:pointer;font-weight:700;font-size:1.08rem;color:var(--booth)}
 details.faq p{margin:10px 0 0}
+
+/* tip jar */
+.tipjar{margin-top:28px;padding:22px 20px;border-radius:14px;border:1.5px solid var(--brass);background:#fff2dc;color:#2c0911}
+.tipjar h3{margin:0 0 4px}
+.tipjar p,.tipask{margin:0 0 8px}
+.tipask{margin-top:12px;font-weight:700}
+.tiprow{display:grid;grid-template-columns:4.2em repeat(4,minmax(0,1fr));gap:8px;align-items:center;margin-top:10px}
+.band.cream .tiprow a,.tiprow a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--booth);color:#fff;font-weight:700;text-decoration:none}
+.band.cream .tiprow a:hover,.band.cream .tiprow a:focus-visible{background:var(--cherry);color:#fff}
