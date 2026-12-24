@@ -12,7 +12,8 @@ const SITE = {
   formEndpoint: "https://formspree.io/f/xnpngylq", // shared with jimandrobacoustic.com
   googleProfile: "https://share.google/JGWwrnIUwVi0XO6yC", // Google Business Profile (reviews)
   // Tip jar on the Songs page. Leave one empty to hide that button row.
-  venmo: "Jim-Carlson-12",
+  venmo: "Jim-Carlson-12",   // solo gigs (personal profile)
+  venmoDuo: "jcarlson0818", // Jim & Rob shows (business profile, shows as "Dr. Jim and the Junkyard Dawg")
   paypal: "tipthepianoman",
 };
 
@@ -187,7 +188,8 @@ const VIDEO_USE_ES = {
   const tipJar = (song, duo) => {
     const memo = encodeURIComponent(song ? `Tip for Jim${duo ? " & Rob" : ""}: ${song}`.slice(0, 120) : "Tip for Jim");
     const row = (name, url) => `<div class="tiprow"><b>${name}</b>${[5, 10, 20, 0].map(n => `<a href="${esc(url(n))}" target="_blank" rel="noopener" aria-label="${ES ? "Propina por" : "Tip with"} ${name}${n ? ` $${n}` : ES ? ", otra cantidad" : ", other amount"}">${n ? "$" + n : ES ? "Otra" : "Other"}</a>`).join("")}</div>`;
-    return (SITE.venmo ? row("Venmo", n => `https://venmo.com/${SITE.venmo}?txn=pay${n ? `&amount=${n}` : ""}&note=${memo}`) : "")
+    const vm = (duo && SITE.venmoDuo) || SITE.venmo;
+    return (vm ? row("Venmo", n => `https://venmo.com/${vm}?txn=pay${n ? `&amount=${n}` : ""}&note=${memo}`) : "")
       + (SITE.paypal ? row("PayPal", n => `https://www.paypal.com/paypalme/${SITE.paypal}${n ? `/${n}` : ""}`) : "");
   };
   for (const el of $$("[data-tips]")) {
