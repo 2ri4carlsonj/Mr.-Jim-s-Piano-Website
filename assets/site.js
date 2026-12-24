@@ -184,8 +184,8 @@ const VIDEO_USE_ES = {
   });
 
   // tip jar: links that open Venmo or PayPal with the amount filled in
-  const tipJar = song => {
-    const memo = encodeURIComponent(song ? `Tip for Jim: ${song}`.slice(0, 120) : "Tip for Jim");
+  const tipJar = (song, duo) => {
+    const memo = encodeURIComponent(song ? `Tip for Jim${duo ? " & Rob" : ""}: ${song}`.slice(0, 120) : "Tip for Jim");
     const row = (name, url) => `<div class="tiprow"><b>${name}</b>${[5, 10, 20, 0].map(n => `<a href="${esc(url(n))}" target="_blank" rel="noopener" aria-label="${ES ? "Propina por" : "Tip with"} ${name}${n ? ` $${n}` : ES ? ", otra cantidad" : ", other amount"}">${n ? "$" + n : ES ? "Otra" : "Other"}</a>`).join("")}</div>`;
     return (SITE.venmo ? row("Venmo", n => `https://venmo.com/${SITE.venmo}?txn=pay${n ? `&amount=${n}` : ""}&note=${memo}`) : "")
       + (SITE.paypal ? row("PayPal", n => `https://www.paypal.com/paypalme/${SITE.paypal}${n ? `/${n}` : ""}`) : "");
@@ -217,8 +217,8 @@ const VIDEO_USE_ES = {
         const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...d, _subject: `Song request: ${d.song} (${d.show})`, source: "jimcarlsonpiano.com song request" }) });
         if (!r.ok) throw new Error(r.status);
         out.className = "note"; out.innerHTML = ES ? `<b>Pedido enviado.</b> Intentaré incluir ${esc(d.song)}.` : `<b>Request sent.</b> I'll try to work in ${esc(d.song)}.`;
-        const at = up.find(s => d.show.includes(s.place)); for (const j of $$("[data-tips]")) j.hidden = true;
-        if (!at?.noTips && (SITE.venmo || SITE.paypal)) out.insertAdjacentHTML("beforeend", `<p class="tipask">${ES ? "¿Quieres dejar una propina? Es opcional." : "Want to tip the piano man? It's optional."}</p>${tipJar(d.song)}`);
+        const at = up.find(s => d.show.includes(s.place)), duo = /Rob/.test(at?.act); for (const j of $$("[data-tips]")) j.hidden = true;
+        if (!at?.noTips && (SITE.venmo || SITE.paypal)) out.insertAdjacentHTML("beforeend", `<p class="tipask">${duo ? (ES ? "¿Quieres dejar propina? Se reparte entre Jim y Rob. Es opcional." : "Want to tip the band? It's split between Jim and Rob. Optional.") : ES ? "¿Quieres dejar una propina? Es opcional." : "Want to tip the piano man? It's optional."}</p>${tipJar(d.song, duo)}`);
         req.reset();
       } catch {
         out.className = "note err"; out.innerHTML = (ES ? `<b>El pedido no se pudo enviar.</b> Mándalo por mensaje al ` : `<b>The request didn't go through.</b> Text it to `) + `<a href="tel:+1${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a>` + (ES ? "." : " instead.");
